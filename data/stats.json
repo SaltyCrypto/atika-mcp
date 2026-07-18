@@ -1,0 +1,436 @@
+{
+  "total_sites": 114456,
+  "by_country": {
+    "Greece": 27049,
+    "Israel": 21888,
+    "Italy": 65519
+  },
+  "by_country_kind": {
+    "Italy site": 65519,
+    "Israel site": 21888,
+    "Greece monument": 17895,
+    "Greece beach": 7648,
+    "Greece island": 1506
+  },
+  "with_teaser": 45594,
+  "italy_pages": 9659,
+  "top_regions": [
+    {
+      "region": "דרום",
+      "country": "Israel",
+      "sites": 11848
+    },
+    {
+      "region": "צפון",
+      "country": "Israel",
+      "sites": 4381
+    },
+    {
+      "region": "ירושלים",
+      "country": "Israel",
+      "sites": 2844
+    },
+    {
+      "region": "מרכז",
+      "country": "Israel",
+      "sites": 2659
+    },
+    {
+      "region": "ΙΩΑΝΝΙΝΩΝ",
+      "country": "Greece",
+      "sites": 704
+    },
+    {
+      "region": "ΜΕΣΣΗΝΙΑΣ",
+      "country": "Greece",
+      "sites": 625
+    },
+    {
+      "region": "ΚΕΝΤΡΙΚΟΥ ΤΟΜΕΑ ΑΘΗΝΩΝ",
+      "country": "Greece",
+      "sites": 565
+    },
+    {
+      "region": "ΘΕΣΣΑΛΟΝΙΚΗΣ",
+      "country": "Greece",
+      "sites": 503
+    },
+    {
+      "region": "ΑΧΑΪΑΣ",
+      "country": "Greece",
+      "sites": 500
+    },
+    {
+      "region": "ΛΕΣΒΟΥ",
+      "country": "Greece",
+      "sites": 464
+    },
+    {
+      "region": "ΛΑΚΩΝΙΑΣ",
+      "country": "Greece",
+      "sites": 443
+    },
+    {
+      "region": "ΑΝΔΡΟΥ",
+      "country": "Greece",
+      "sites": 429
+    },
+    {
+      "region": "ΜΑΓΝΗΣΙΑΣ",
+      "country": "Greece",
+      "sites": 419
+    },
+    {
+      "region": "ΝΗΣΩΝ",
+      "country": "Greece",
+      "sites": 384
+    },
+    {
+      "region": "ΚΕΡΚΥΡΑΣ",
+      "country": "Greece",
+      "sites": 369
+    },
+    {
+      "region": "ΑΝΑΤΟΛΙΚΗΣ ΑΤΤΙΚΗΣ",
+      "country": "Greece",
+      "sites": 348
+    },
+    {
+      "region": "ΡΟΔΟΥ",
+      "country": "Greece",
+      "sites": 336
+    },
+    {
+      "region": "ΕΥΒΟΙΑΣ",
+      "country": "Greece",
+      "sites": 309
+    },
+    {
+      "region": "ΧΙΟΥ",
+      "country": "Greece",
+      "sites": 296
+    },
+    {
+      "region": "ΛΑΣΙΘΙΟΥ",
+      "country": "Greece",
+      "sites": 295
+    },
+    {
+      "region": "ΑΡΚΑΔΙΑΣ",
+      "country": "Greece",
+      "sites": 292
+    },
+    {
+      "region": "ΗΡΑΚΛΕΙΟΥ",
+      "country": "Greece",
+      "sites": 282
+    },
+    {
+      "region": "Peloponnese",
+      "country": "Greece",
+      "sites": 242
+    },
+    {
+      "region": "Attica",
+      "country": "Greece",
+      "sites": 239
+    },
+    {
+      "region": "ΒΟΙΩΤΙΑΣ",
+      "country": "Greece",
+      "sites": 225
+    },
+    {
+      "region": "ΛΑΡΙΣΑΣ",
+      "country": "Greece",
+      "sites": 215
+    },
+    {
+      "region": "ΣΥΡΟΥ",
+      "country": "Greece",
+      "sites": 214
+    },
+    {
+      "region": "Macedonia",
+      "country": "Greece",
+      "sites": 213
+    },
+    {
+      "region": "Central Greece",
+      "country": "Greece",
+      "sites": 212
+    },
+    {
+      "region": "ΑΡΓΟΛΙΔΑΣ",
+      "country": "Greece",
+      "sites": 210
+    },
+    {
+      "region": "ΗΛΕΙΑΣ",
+      "country": "Greece",
+      "sites": 209
+    },
+    {
+      "region": "ΚΕΦΑΛΛΗΝΙΑΣ",
+      "country": "Greece",
+      "sites": 205
+    },
+    {
+      "region": "ΧΑΝΙΩΝ",
+      "country": "Greece",
+      "sites": 204
+    },
+    {
+      "region": "ΝΑΞΟΥ",
+      "country": "Greece",
+      "sites": 189
+    },
+    {
+      "region": "ΠΕΙΡΑΙΩΣ",
+      "country": "Greece",
+      "sites": 185
+    },
+    {
+      "region": "Crete",
+      "country": "Greece",
+      "sites": 177
+    },
+    {
+      "region": "Epirus",
+      "country": "Greece",
+      "sites": 170
+    },
+    {
+      "region": "ΠΡΕΒΕΖΑΣ",
+      "country": "Greece",
+      "sites": 168
+    },
+    {
+      "region": "ΑΙΤΩΛΟΑΚΑΡΝΑΝΙΑΣ",
+      "country": "Greece",
+      "sites": 166
+    },
+    {
+      "region": "ΗΜΑΘΙΑΣ",
+      "country": "Greece",
+      "sites": 166
+    },
+    {
+      "region": "ΚΟΖΑΝΗΣ",
+      "country": "Greece",
+      "sites": 159
+    },
+    {
+      "region": "ים",
+      "country": "Israel",
+      "sites": 156
+    },
+    {
+      "region": "ΡΕΘΥΜΝΟΥ",
+      "country": "Greece",
+      "sites": 154
+    },
+    {
+      "region": "ΤΡΙΚΑΛΩΝ",
+      "country": "Greece",
+      "sites": 149
+    },
+    {
+      "region": "ΧΑΛΚΙΔΙΚΗΣ",
+      "country": "Greece",
+      "sites": 149
+    },
+    {
+      "region": "ΑΡΤΑΣ",
+      "country": "Greece",
+      "sites": 147
+    },
+    {
+      "region": "ΚΑΛΥΜΝΟΥ",
+      "country": "Greece",
+      "sites": 135
+    },
+    {
+      "region": "ΚΟΡΙΝΘΙΑΣ",
+      "country": "Greece",
+      "sites": 129
+    },
+    {
+      "region": "ΜΗΛΟΥ",
+      "country": "Greece",
+      "sites": 126
+    },
+    {
+      "region": "Cyclades",
+      "country": "Greece",
+      "sites": 126
+    },
+    {
+      "region": "ΚΑΡΔΙΤΣΑΣ",
+      "country": "Greece",
+      "sites": 123
+    },
+    {
+      "region": "Marche",
+      "country": "Italy",
+      "sites": 118
+    },
+    {
+      "region": "ΚΩ",
+      "country": "Greece",
+      "sites": 117
+    },
+    {
+      "region": "ΦΩΚΙΔΑΣ",
+      "country": "Greece",
+      "sites": 117
+    },
+    {
+      "region": "ΠΑΡΟΥ",
+      "country": "Greece",
+      "sites": 111
+    },
+    {
+      "region": "Dodecanese",
+      "country": "Greece",
+      "sites": 109
+    },
+    {
+      "region": "ΜΥΚΟΝΟΥ",
+      "country": "Greece",
+      "sites": 108
+    },
+    {
+      "region": "ΘΗΡΑΣ",
+      "country": "Greece",
+      "sites": 103
+    },
+    {
+      "region": "ΞΑΝΘΗΣ",
+      "country": "Greece",
+      "sites": 98
+    },
+    {
+      "region": "ΣΕΡΡΩΝ",
+      "country": "Greece",
+      "sites": 98
+    }
+  ],
+  "eras": [
+    {
+      "era": "ancient",
+      "country": "Israel",
+      "sites": 8308
+    },
+    {
+      "era": "modern",
+      "country": "Greece",
+      "sites": 7451
+    },
+    {
+      "era": "byzantine",
+      "country": "Israel",
+      "sites": 5744
+    },
+    {
+      "era": "byzantine",
+      "country": "Greece",
+      "sites": 5721
+    },
+    {
+      "era": "Modern",
+      "country": "Italy",
+      "sites": 3335
+    },
+    {
+      "era": "Roman",
+      "country": "Italy",
+      "sites": 3233
+    },
+    {
+      "era": "ancient",
+      "country": "Greece",
+      "sites": 2981
+    },
+    {
+      "era": "mixed",
+      "country": "Greece",
+      "sites": 1473
+    },
+    {
+      "era": "Medieval",
+      "country": "Italy",
+      "sites": 1380
+    },
+    {
+      "era": "islamic",
+      "country": "Israel",
+      "sites": 1038
+    },
+    {
+      "era": "Renaissance",
+      "country": "Italy",
+      "sites": 286
+    },
+    {
+      "era": "Baroque",
+      "country": "Italy",
+      "sites": 285
+    },
+    {
+      "era": "ottoman",
+      "country": "Israel",
+      "sites": 270
+    },
+    {
+      "era": "Norman",
+      "country": "Italy",
+      "sites": 195
+    },
+    {
+      "era": "Byzantine",
+      "country": "Italy",
+      "sites": 148
+    },
+    {
+      "era": "modern",
+      "country": "Israel",
+      "sites": 125
+    },
+    {
+      "era": "Magna Graecia",
+      "country": "Italy",
+      "sites": 98
+    },
+    {
+      "era": "medieval",
+      "country": "Israel",
+      "sites": 79
+    },
+    {
+      "era": "Early Christian",
+      "country": "Italy",
+      "sites": 75
+    },
+    {
+      "era": "venetian",
+      "country": "Greece",
+      "sites": 40
+    },
+    {
+      "era": "ottoman",
+      "country": "Greece",
+      "sites": 34
+    },
+    {
+      "era": "Etruscan",
+      "country": "Italy",
+      "sites": 19
+    },
+    {
+      "era": "frankish",
+      "country": "Greece",
+      "sites": 1
+    }
+  ]
+}
