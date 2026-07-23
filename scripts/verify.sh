@@ -56,6 +56,21 @@ echo "== region stats: Crete =="
 call '{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"get_region_stats","arguments":{"region":"Crete"}}}' \
   | grep -q 'total_sites' || fail "region stats"
 
+echo "== macro-region search: Peloponnese byzantine > 500 =="
+N=$(call '{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"search_sites","arguments":{"region":"Peloponnese","era":"byzantine"}}}' \
+  | python3 -c 'import sys,json; print(json.loads(json.load(sys.stdin)["result"]["content"][0]["text"])["matched"])')
+[ "$N" -gt 500 ] || fail "Peloponnese byzantine should match hundreds (got $N)"
+
+echo "== Italian region stats: Toscana > 1000 =="
+N=$(call '{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"get_region_stats","arguments":{"region":"Toscana"}}}' \
+  | python3 -c 'import sys,json; print(json.loads(json.load(sys.stdin)["result"]["content"][0]["text"])["total_sites"])')
+[ "$N" -gt 1000 ] || fail "Toscana should have thousands (got $N)"
+
+echo "== English Israeli regions: Galilee matches =="
+N=$(call '{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"search_sites","arguments":{"region":"Galilee"}}}' \
+  | python3 -c 'import sys,json; print(json.loads(json.load(sys.stdin)["result"]["content"][0]["text"])["matched"])')
+[ "$N" -gt 1000 ] || fail "Galilee should match thousands (got $N)"
+
 echo "== era filter: byzantine in Greece =="
 call '{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"search_sites","arguments":{"country":"Greece","era":"byzantine"}}}' \
   | grep -qi 'byzantine' || fail "era filter"

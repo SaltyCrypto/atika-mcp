@@ -3,7 +3,7 @@
   "name": "atika",
   "display_name": "Atika",
   "version": "1.0.0",
-  "description": "Search 114,000+ documented heritage sites across Greece, Israel and Italy.",
+  "description": "Search 97,000+ documented heritage sites across Greece, Israel and Italy.",
   "long_description": "Atika maps documented archaeological and heritage sites in Greece, Israel and Italy: monuments, fortresses, churches, tels, Roman villas, aqueducts, plus Greek beaches and islands. Ask Claude for Byzantine churches in the Peloponnese, Roman aqueducts in Lazio, or the stats for any region; results include type, era, region and a link to atika.app, with notable sites ranked first. This extension is a thin bridge to Atika's public read-only MCP endpoint; it requires no account, no API key and stores nothing locally. Coordinates, full descriptions, photos and proximity alerts live in the Atika country apps for iOS.",
   "author": { "name": "Commodified Media Ltd", "email": "daniel.m@atika.app", "url": "https://atika.app" },
   "homepage": "https://atika.app",
