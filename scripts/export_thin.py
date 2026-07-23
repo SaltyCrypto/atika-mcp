@@ -45,6 +45,105 @@ ITALY_REGION = {1: "Piemonte", 2: "Valle d'Aosta", 3: "Lombardia",
                 19: "Sicilia", 20: "Sardegna"}
 
 
+BOUNDS = Path(__file__).resolve().parent / "boundaries"
+
+GREEK_REGION_EN = {
+    "Agion Oros": "Mount Athos",
+    "Anatolikis Makedonias kai Thrakis": "Eastern Macedonia and Thrace",
+    "Attikis": "Attica",
+    "Dytikis Elladas": "Western Greece",
+    "Dytikis Makedonias": "Western Macedonia",
+    "Ionion Nison": "Ionian Islands",
+    "Ipeiroy": "Epirus",
+    "Kentrikis Makedonias": "Central Macedonia",
+    "Kritis": "Crete",
+    "Notioy Aigaioy": "South Aegean",
+    "Peloponnisoy": "Peloponnese",
+    "Stereas Elladas": "Central Greece",
+    "Thessalias": "Thessaly",
+    "Voreioy Aigaioy": "North Aegean",
+}
+
+ISRAEL_REGION_EN = {
+    "הר הנגב, מדבר יהודה והערבה": "Negev Highlands, Judean Desert and Arava",
+    "באר שבע": "Beer Sheva",
+    "אשקלון": "Ashkelon",
+    "ירושלים": "Jerusalem",
+    "גליל תחתון והעמקים": "Lower Galilee and the Valleys",
+    "גליל מזרחי": "Eastern Galilee",
+    "יהודה": "Judea",
+    "המרכז": "Central Israel",
+    "חיפה": "Haifa",
+    "גליל מערבי": "Western Galilee",
+    "גולן": "Golan",
+    "תל אביב": "Tel Aviv",
+    "ים": "Mediterranean Sea",
+    "כנרת": "Sea of Galilee",
+    "Jerusalem": "Jerusalem",
+}
+
+
+class RegionIndex:
+    """Point-in-polygon lookup over a GeoJSON FeatureCollection.
+    Ray-cast with per-ring bounding-box precheck; coordinates are used
+    ONLY here at export time, never shipped."""
+
+    def __init__(self, path, name_of):
+        feats = json.loads(Path(path).read_text())["features"]
+        self.entries = []  # (name, [(bbox, ring), ...]) outer rings only
+        for f in feats:
+            g = f["geometry"]
+            polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            rings = []
+            for poly in polys:
+                ring = poly[0]
+                xs = [p[0] for p in ring]; ys = [p[1] for p in ring]
+                rings.append(((min(xs), min(ys), max(xs), max(ys)), ring))
+            self.entries.append((name_of(f["properties"]), rings))
+
+    @staticmethod
+    def _inside(lng, lat, ring):
+        inside = False
+        j = len(ring) - 1
+        for i in range(len(ring)):
+            xi, yi = ring[i][0], ring[i][1]
+            xj, yj = ring[j][0], ring[j][1]
+            if (yi > lat) != (yj > lat) and lng < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+                inside = not inside
+            j = i
+        return inside
+
+    def lookup(self, lat, lng):
+        if lat is None or lng is None:
+            return None
+        for name, rings in self.entries:
+            for (x0, y0, x1, y1), ring in rings:
+                if x0 <= lng <= x1 and y0 <= lat <= y1 and self._inside(lng, lat, ring):
+                    return name
+        return None
+
+    def locate(self, lat, lng, cap_deg=0.15):
+        """lookup(), then fall back to the nearest region within cap_deg
+        (~15 km). Rescues coastal/offshore points whose coords sit just
+        outside the simplified coastline; anything farther stays None."""
+        hit = self.lookup(lat, lng)
+        if hit or lat is None or lng is None:
+            return hit
+        best, best_d = None, cap_deg
+        for name, rings in self.entries:
+            for (x0, y0, x1, y1), ring in rings:
+                dx = max(x0 - lng, 0, lng - x1)
+                dy = max(y0 - lat, 0, lat - y1)
+                if (dx * dx + dy * dy) ** 0.5 > best_d:
+                    continue
+                for i in range(0, len(ring), 4):
+                    px, py = ring[i][0], ring[i][1]
+                    d = ((px - lng) ** 2 + (py - lat) ** 2) ** 0.5
+                    if d < best_d:
+                        best_d, best = d, name
+        return best
+
+
 def teaser(s):
     s = (s or "").strip().replace("\n", " ")
     if not s:
@@ -70,13 +169,16 @@ def rows(db, sql):
 
 
 def main():
+    greece_idx = RegionIndex(BOUNDS / "GRC2.geojson",
+                             lambda pr: GREEK_REGION_EN.get(pr["shapeName"], pr["shapeName"]))
+    italy_idx = RegionIndex(BOUNDS / "ITA_regions.geojson", lambda pr: pr["reg_name"])
     sites = []
 
     # ---- Greece: monuments + beaches + islands ----
     for r in rows(GREECE / "castles-seed.sqlite",
                   """SELECT id, name_en, name_el, name_default, castle_type, primary_era,
                             region, prefecture, municipality, nearest_town,
-                            short_desc_en, rarity_score
+                            short_desc_en, rarity_score, latitude, longitude
                      FROM castles"""):
         sites.append({
             "id": f"gr-{r['id']}",
@@ -85,15 +187,15 @@ def main():
             "name_local": r["name_el"],
             "type": r["castle_type"],
             "era": None if (r["primary_era"] or "unknown") == "unknown" else r["primary_era"],
-            "region": r["region"] or r["prefecture"],
-            "locality": r["municipality"] or r["nearest_town"],
+            "region": greece_idx.locate(r["latitude"], r["longitude"]) or r["region"] or r["prefecture"],
+            "locality": r["municipality"] or r["nearest_town"] or r["region"],
             "teaser": teaser(r["short_desc_en"]),
             "notable": (r["rarity_score"] or 0) >= 4,
             "url": "https://atika.app/greece/",
         })
     for r in rows(GREECE / "beaches-seed.sqlite",
                   """SELECT id, name_en, name_el, name_default, beach_type, blue_flag,
-                            region, island, short_desc_en FROM beaches"""):
+                            region, island, short_desc_en, latitude, longitude FROM beaches"""):
         sites.append({
             "id": f"gr-beach-{r['id']}",
             "country": "Greece", "kind": "beach",
@@ -101,15 +203,15 @@ def main():
             "name_local": r["name_el"],
             "type": (r["beach_type"] or "beach"),
             "era": None,
-            "region": r["region"],
-            "locality": r["island"],
+            "region": greece_idx.locate(r["latitude"], r["longitude"]) or r["region"],
+            "locality": r["island"] or r["region"],
             "teaser": teaser(r["short_desc_en"]),
             "notable": bool(r["blue_flag"]),
             "url": "https://atika.app/greece/",
         })
     for r in rows(GREECE / "islands-seed.sqlite",
                   """SELECT id, name_en, name_el, name_default, island_type, island_group,
-                            admin_region, inhabited, short_desc_en FROM islands"""):
+                            admin_region, inhabited, short_desc_en, latitude, longitude FROM islands"""):
         sites.append({
             "id": f"gr-island-{r['id']}",
             "country": "Greece", "kind": "island",
@@ -117,8 +219,8 @@ def main():
             "name_local": r["name_el"],
             "type": (r["island_type"] or "island"),
             "era": None,
-            "region": r["admin_region"],
-            "locality": r["island_group"],
+            "region": greece_idx.locate(r["latitude"], r["longitude"]) or r["admin_region"],
+            "locality": r["island_group"] or r["admin_region"],
             "teaser": teaser(r["short_desc_en"]),
             "notable": bool(r["inhabited"]),
             "url": "https://atika.app/greece/",
@@ -136,7 +238,7 @@ def main():
             "name_local": r["name_he"],
             "type": r["site_type"],
             "era": None if (r["primary_era"] or "unknown") == "unknown" else r["primary_era"],
-            "region": r["district"] or r["region"],
+            "region": ISRAEL_REGION_EN.get(r["region"] or "", None) or r["district"] or r["region"],
             "locality": r["region"],
             "teaser": teaser(r["short_desc_en"]),
             "notable": (r["rarity_score"] or 0) >= 4,
@@ -151,6 +253,7 @@ def main():
             if m:
                 live_slugs.add(m.group(1))
 
+    foreign = 0
     detail = {}
     for r in rows(ITALY_DETAIL,
                   """SELECT site_id, region, province, municipality, nearest_town,
@@ -159,8 +262,15 @@ def main():
 
     for r in rows(ITALY_PINS,
                   """SELECT id, name_en, name_it, site_type, primary_era, region_code,
-                            rarity_score FROM pins WHERE site_type != 20"""):
+                            rarity_score, latitude, longitude FROM pins WHERE site_type != 20"""):
         d = detail.get(r["id"])
+        # honest-numbers: the pin layer ships ~17k OSM/Pleiades/DARE points
+        # that lie OUTSIDE Italy (Tunisia, Slovenia, Austria...). The app may
+        # show them as context; the MCP index must not call them Italian.
+        region = italy_idx.locate(r["latitude"], r["longitude"])
+        if region is None:
+            foreign += 1
+            continue
         name = r["name_en"] or r["name_it"]
         slug = italy_slug(name, r["id"])
         has_page = slug in live_slugs
@@ -171,13 +281,19 @@ def main():
             "name_local": r["name_it"],
             "type": ITALY_TYPE.get(r["site_type"], "site"),
             "era": ITALY_ERA.get(r["primary_era"]),
-            "region": (d["region"] if d and d["region"] else ITALY_REGION.get(r["region_code"])),
+            "region": region,
             "locality": (d["municipality"] or d["nearest_town"]) if d else None,
             "teaser": teaser(d["short_desc_en"] or d["short_desc_it"]) if d else None,
             "notable": (r["rarity_score"] or 0) >= 4,
             "url": f"https://atika.app/italy/sites/{slug}/" if has_page else "https://atika.app/italy/",
             **({"has_page": True} if has_page else {}),
         })
+
+    for s in sites:
+        if not s["region"]:
+            s["region"] = None
+        if not s["locality"]:
+            s["locality"] = None
 
     by_country = Counter(s["country"] for s in sites)
     by_kind = Counter((s["country"], s["kind"]) for s in sites)
@@ -189,6 +305,7 @@ def main():
     )
     stats = {
         "total_sites": len(sites),
+        "italy_foreign_context_pins_excluded": foreign,
         "by_country": dict(by_country),
         "by_country_kind": {f"{c} {k}": n for (c, k), n in by_kind.most_common()},
         "with_teaser": sum(1 for s in sites if s["teaser"]),

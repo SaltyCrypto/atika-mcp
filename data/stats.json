@@ -1,319 +1,305 @@
 {
-  "total_sites": 114456,
+  "total_sites": 97588,
+  "italy_foreign_context_pins_excluded": 16868,
   "by_country": {
     "Greece": 27049,
     "Israel": 21888,
-    "Italy": 65519
+    "Italy": 48651
   },
   "by_country_kind": {
-    "Italy site": 65519,
+    "Italy site": 48651,
     "Israel site": 21888,
     "Greece monument": 17895,
     "Greece beach": 7648,
     "Greece island": 1506
   },
-  "with_teaser": 45594,
-  "italy_pages": 9659,
+  "with_teaser": 45560,
+  "italy_pages": 14567,
   "top_regions": [
     {
-      "region": "דרום",
+      "region": "Lombardia",
+      "country": "Italy",
+      "sites": 10924
+    },
+    {
+      "region": "Piemonte",
+      "country": "Italy",
+      "sites": 7407
+    },
+    {
+      "region": "Negev Highlands, Judean Desert and Arava",
       "country": "Israel",
-      "sites": 11848
+      "sites": 6601
     },
     {
-      "region": "צפון",
-      "country": "Israel",
-      "sites": 4381
-    },
-    {
-      "region": "ירושלים",
-      "country": "Israel",
-      "sites": 2844
-    },
-    {
-      "region": "מרכז",
-      "country": "Israel",
-      "sites": 2659
-    },
-    {
-      "region": "ΙΩΑΝΝΙΝΩΝ",
+      "region": "South Aegean",
       "country": "Greece",
-      "sites": 704
+      "sites": 4806
     },
     {
-      "region": "ΜΕΣΣΗΝΙΑΣ",
-      "country": "Greece",
-      "sites": 625
+      "region": "Sardegna",
+      "country": "Italy",
+      "sites": 4181
     },
     {
-      "region": "ΚΕΝΤΡΙΚΟΥ ΤΟΜΕΑ ΑΘΗΝΩΝ",
-      "country": "Greece",
-      "sites": 565
+      "region": "Sicilia",
+      "country": "Italy",
+      "sites": 4142
     },
     {
-      "region": "ΘΕΣΣΑΛΟΝΙΚΗΣ",
-      "country": "Greece",
-      "sites": 503
+      "region": "Campania",
+      "country": "Italy",
+      "sites": 3234
     },
     {
-      "region": "ΑΧΑΪΑΣ",
-      "country": "Greece",
-      "sites": 500
-    },
-    {
-      "region": "ΛΕΣΒΟΥ",
-      "country": "Greece",
-      "sites": 464
-    },
-    {
-      "region": "ΛΑΚΩΝΙΑΣ",
-      "country": "Greece",
-      "sites": 443
-    },
-    {
-      "region": "ΑΝΔΡΟΥ",
-      "country": "Greece",
-      "sites": 429
-    },
-    {
-      "region": "ΜΑΓΝΗΣΙΑΣ",
-      "country": "Greece",
-      "sites": 419
-    },
-    {
-      "region": "ΝΗΣΩΝ",
-      "country": "Greece",
-      "sites": 384
-    },
-    {
-      "region": "ΚΕΡΚΥΡΑΣ",
-      "country": "Greece",
-      "sites": 369
-    },
-    {
-      "region": "ΑΝΑΤΟΛΙΚΗΣ ΑΤΤΙΚΗΣ",
-      "country": "Greece",
-      "sites": 348
-    },
-    {
-      "region": "ΡΟΔΟΥ",
-      "country": "Greece",
-      "sites": 336
-    },
-    {
-      "region": "ΕΥΒΟΙΑΣ",
-      "country": "Greece",
-      "sites": 309
-    },
-    {
-      "region": "ΧΙΟΥ",
-      "country": "Greece",
-      "sites": 296
-    },
-    {
-      "region": "ΛΑΣΙΘΙΟΥ",
-      "country": "Greece",
-      "sites": 295
-    },
-    {
-      "region": "ΑΡΚΑΔΙΑΣ",
-      "country": "Greece",
-      "sites": 292
-    },
-    {
-      "region": "ΗΡΑΚΛΕΙΟΥ",
-      "country": "Greece",
-      "sites": 282
+      "region": "Puglia",
+      "country": "Italy",
+      "sites": 2970
     },
     {
       "region": "Peloponnese",
       "country": "Greece",
-      "sites": 242
+      "sites": 2871
+    },
+    {
+      "region": "Beer Sheva",
+      "country": "Israel",
+      "sites": 2795
     },
     {
       "region": "Attica",
       "country": "Greece",
-      "sites": 239
+      "sites": 2745
     },
     {
-      "region": "ΒΟΙΩΤΙΑΣ",
-      "country": "Greece",
-      "sites": 225
+      "region": "Liguria",
+      "country": "Italy",
+      "sites": 2669
     },
     {
-      "region": "ΛΑΡΙΣΑΣ",
-      "country": "Greece",
-      "sites": 215
+      "region": "Ashkelon",
+      "country": "Israel",
+      "sites": 2452
     },
     {
-      "region": "ΣΥΡΟΥ",
-      "country": "Greece",
-      "sites": 214
+      "region": "Lazio",
+      "country": "Italy",
+      "sites": 2363
     },
     {
-      "region": "Macedonia",
-      "country": "Greece",
-      "sites": 213
+      "region": "Toscana",
+      "country": "Italy",
+      "sites": 2348
     },
     {
-      "region": "Central Greece",
+      "region": "Central Macedonia",
       "country": "Greece",
-      "sites": 212
-    },
-    {
-      "region": "ΑΡΓΟΛΙΔΑΣ",
-      "country": "Greece",
-      "sites": 210
-    },
-    {
-      "region": "ΗΛΕΙΑΣ",
-      "country": "Greece",
-      "sites": 209
-    },
-    {
-      "region": "ΚΕΦΑΛΛΗΝΙΑΣ",
-      "country": "Greece",
-      "sites": 205
-    },
-    {
-      "region": "ΧΑΝΙΩΝ",
-      "country": "Greece",
-      "sites": 204
-    },
-    {
-      "region": "ΝΑΞΟΥ",
-      "country": "Greece",
-      "sites": 189
-    },
-    {
-      "region": "ΠΕΙΡΑΙΩΣ",
-      "country": "Greece",
-      "sites": 185
+      "sites": 2229
     },
     {
       "region": "Crete",
       "country": "Greece",
-      "sites": 177
+      "sites": 1993
+    },
+    {
+      "region": "North Aegean",
+      "country": "Greece",
+      "sites": 1928
+    },
+    {
+      "region": "Emilia-Romagna",
+      "country": "Italy",
+      "sites": 1787
+    },
+    {
+      "region": "Calabria",
+      "country": "Italy",
+      "sites": 1763
+    },
+    {
+      "region": "Central Greece",
+      "country": "Greece",
+      "sites": 1711
+    },
+    {
+      "region": "Ionian Islands",
+      "country": "Greece",
+      "sites": 1641
+    },
+    {
+      "region": "Thessaly",
+      "country": "Greece",
+      "sites": 1565
+    },
+    {
+      "region": "Jerusalem",
+      "country": "Israel",
+      "sites": 1464
     },
     {
       "region": "Epirus",
       "country": "Greece",
-      "sites": 170
+      "sites": 1439
     },
     {
-      "region": "ΠΡΕΒΕΖΑΣ",
-      "country": "Greece",
-      "sites": 168
-    },
-    {
-      "region": "ΑΙΤΩΛΟΑΚΑΡΝΑΝΙΑΣ",
-      "country": "Greece",
-      "sites": 166
-    },
-    {
-      "region": "ΗΜΑΘΙΑΣ",
-      "country": "Greece",
-      "sites": 166
-    },
-    {
-      "region": "ΚΟΖΑΝΗΣ",
-      "country": "Greece",
-      "sites": 159
-    },
-    {
-      "region": "ים",
+      "region": "Lower Galilee and the Valleys",
       "country": "Israel",
-      "sites": 156
+      "sites": 1436
     },
     {
-      "region": "ΡΕΘΥΜΝΟΥ",
+      "region": "Western Greece",
       "country": "Greece",
-      "sites": 154
+      "sites": 1423
     },
     {
-      "region": "ΤΡΙΚΑΛΩΝ",
-      "country": "Greece",
-      "sites": 149
+      "region": "Eastern Galilee",
+      "country": "Israel",
+      "sites": 1418
     },
     {
-      "region": "ΧΑΛΚΙΔΙΚΗΣ",
-      "country": "Greece",
-      "sites": 149
+      "region": "Judea",
+      "country": "Israel",
+      "sites": 1380
     },
     {
-      "region": "ΑΡΤΑΣ",
-      "country": "Greece",
-      "sites": 147
+      "region": "Central Israel",
+      "country": "Israel",
+      "sites": 1255
     },
     {
-      "region": "ΚΑΛΥΜΝΟΥ",
-      "country": "Greece",
-      "sites": 135
+      "region": "Haifa",
+      "country": "Israel",
+      "sites": 1107
     },
     {
-      "region": "ΚΟΡΙΝΘΙΑΣ",
-      "country": "Greece",
-      "sites": 129
+      "region": "Western Galilee",
+      "country": "Israel",
+      "sites": 977
     },
     {
-      "region": "ΜΗΛΟΥ",
-      "country": "Greece",
-      "sites": 126
+      "region": "Molise",
+      "country": "Italy",
+      "sites": 938
     },
     {
-      "region": "Cyclades",
+      "region": "Anatolikis Makedonias kai Thr*",
       "country": "Greece",
-      "sites": 126
+      "sites": 912
     },
     {
-      "region": "ΚΑΡΔΙΤΣΑΣ",
-      "country": "Greece",
-      "sites": 123
+      "region": "Basilicata",
+      "country": "Italy",
+      "sites": 907
+    },
+    {
+      "region": "Valle d'Aosta/Vallée d'Aoste",
+      "country": "Italy",
+      "sites": 755
     },
     {
       "region": "Marche",
       "country": "Italy",
-      "sites": 118
+      "sites": 594
     },
     {
-      "region": "ΚΩ",
-      "country": "Greece",
-      "sites": 117
+      "region": "Golan",
+      "country": "Israel",
+      "sites": 550
     },
     {
-      "region": "ΦΩΚΙΔΑΣ",
-      "country": "Greece",
-      "sites": 117
+      "region": "Abruzzo",
+      "country": "Italy",
+      "sites": 464
     },
     {
-      "region": "ΠΑΡΟΥ",
+      "region": "Veneto",
+      "country": "Italy",
+      "sites": 423
+    },
+    {
+      "region": "Western Macedonia",
       "country": "Greece",
-      "sites": 111
+      "sites": 373
+    },
+    {
+      "region": "Friuli-Venezia Giulia",
+      "country": "Italy",
+      "sites": 323
+    },
+    {
+      "region": "Tel Aviv",
+      "country": "Israel",
+      "sites": 297
+    },
+    {
+      "region": "Trentino-Alto Adige/Südtirol",
+      "country": "Italy",
+      "sites": 254
+    },
+    {
+      "region": "Umbria",
+      "country": "Italy",
+      "sites": 205
+    },
+    {
+      "region": "Mediterranean Sea",
+      "country": "Israel",
+      "sites": 137
     },
     {
       "region": "Dodecanese",
       "country": "Greece",
-      "sites": 109
+      "sites": 82
     },
     {
-      "region": "ΜΥΚΟΝΟΥ",
+      "region": "Mount Athos",
       "country": "Greece",
-      "sites": 108
+      "sites": 70
     },
     {
-      "region": "ΘΗΡΑΣ",
+      "region": "East Aegean",
       "country": "Greece",
-      "sites": 103
+      "sites": 64
     },
     {
-      "region": "ΞΑΝΘΗΣ",
+      "region": "Cyclades",
       "country": "Greece",
-      "sites": 98
+      "sites": 34
     },
     {
-      "region": "ΣΕΡΡΩΝ",
+      "region": "Macedonia",
       "country": "Greece",
-      "sites": 98
+      "sites": 22
+    },
+    {
+      "region": "Sea of Galilee",
+      "country": "Israel",
+      "sites": 19
+    },
+    {
+      "region": "Aegean",
+      "country": "Greece",
+      "sites": 7
+    },
+    {
+      "region": "Ionian",
+      "country": "Greece",
+      "sites": 3
+    },
+    {
+      "region": "Thrace",
+      "country": "Greece",
+      "sites": 2
+    },
+    {
+      "region": "ΖΑΚΥΝΘΟΥ",
+      "country": "Greece",
+      "sites": 1
+    },
+    {
+      "region": "ΚΩ",
+      "country": "Greece",
+      "sites": 1
     }
   ],
   "eras": [
@@ -340,12 +326,7 @@
     {
       "era": "Modern",
       "country": "Italy",
-      "sites": 3335
-    },
-    {
-      "era": "Roman",
-      "country": "Italy",
-      "sites": 3233
+      "sites": 3296
     },
     {
       "era": "ancient",
@@ -353,19 +334,24 @@
       "sites": 2981
     },
     {
+      "era": "Roman",
+      "country": "Italy",
+      "sites": 2560
+    },
+    {
       "era": "mixed",
       "country": "Greece",
       "sites": 1473
     },
     {
-      "era": "Medieval",
-      "country": "Italy",
-      "sites": 1380
-    },
-    {
       "era": "islamic",
       "country": "Israel",
       "sites": 1038
+    },
+    {
+      "era": "Medieval",
+      "country": "Italy",
+      "sites": 1004
     },
     {
       "era": "Renaissance",
@@ -390,7 +376,7 @@
     {
       "era": "Byzantine",
       "country": "Italy",
-      "sites": 148
+      "sites": 147
     },
     {
       "era": "modern",

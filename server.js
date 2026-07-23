@@ -129,7 +129,7 @@ function buildServer() {
         dataset: {
           total_sites: STATS.total_sites,
           by_country: STATS.by_country,
-          note: "Greece counts include monuments, beaches and islands. Italy counts exclude movable artworks. Sources: OSM/Wikidata, the Israel Antiquities Authority survey, and the Italian national heritage catalog (ArCo/ICCD).",
+          note: "Greece counts include monuments, beaches and islands. Italy counts exclude movable artworks and ~17,000 context pins that lie outside Italy's borders. Sources: OSM/Wikidata, the Israel Antiquities Authority survey, and the Italian national heritage catalog (ArCo/ICCD).",
         },
         apps: APPS,
         pricing:

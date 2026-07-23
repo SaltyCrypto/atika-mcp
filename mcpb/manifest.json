@@ -1,0 +1,36 @@
+{
+  "manifest_version": "0.3",
+  "name": "atika",
+  "display_name": "Atika",
+  "version": "1.0.0",
+  "description": "Search 114,000+ documented heritage sites across Greece, Israel and Italy.",
+  "long_description": "Atika maps documented archaeological and heritage sites in Greece, Israel and Italy: monuments, fortresses, churches, tels, Roman villas, aqueducts, plus Greek beaches and islands. Ask Claude for Byzantine churches in the Peloponnese, Roman aqueducts in Lazio, or the stats for any region; results include type, era, region and a link to atika.app, with notable sites ranked first. This extension is a thin bridge to Atika's public read-only MCP endpoint; it requires no account, no API key and stores nothing locally. Coordinates, full descriptions, photos and proximity alerts live in the Atika country apps for iOS.",
+  "author": { "name": "Commodified Media Ltd", "email": "daniel.m@atika.app", "url": "https://atika.app" },
+  "homepage": "https://atika.app",
+  "documentation": "https://atika.app/connect/",
+  "support": "mailto:daniel.m@atika.app",
+  "icon": "icon.png",
+  "license": "UNLICENSED",
+  "keywords": ["heritage", "archaeology", "history", "travel", "greece", "israel", "italy", "byzantine", "roman"],
+  "privacy_policies": ["https://atika.app/privacy/"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/bundle.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/bundle.cjs"],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "get_company_info", "description": "Overview of the Atika apps with honest per-country dataset numbers." },
+    { "name": "search_sites", "description": "Search heritage sites by name, region, era or type; up to 10 results with links." },
+    { "name": "get_site", "description": "Summary of a single site by id, with its link." },
+    { "name": "get_region_stats", "description": "Aggregate counts for a region or country, by kind, type and era." },
+    { "name": "list_regions", "description": "Densest heritage regions across all three countries." }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}
