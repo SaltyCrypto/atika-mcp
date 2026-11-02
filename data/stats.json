@@ -1,20 +1,20 @@
 {
-  "total_sites": 97588,
-  "italy_foreign_context_pins_excluded": 16868,
+  "total_sites": 97630,
+  "italy_foreign_context_pins_excluded": 0,
   "by_country": {
-    "Greece": 27049,
+    "Greece": 27088,
     "Israel": 21888,
-    "Italy": 48651
+    "Italy": 48654
   },
   "by_country_kind": {
-    "Italy site": 48651,
+    "Italy site": 48654,
     "Israel site": 21888,
-    "Greece monument": 17895,
-    "Greece beach": 7648,
-    "Greece island": 1506
+    "Greece monument": 17994,
+    "Greece beach": 7618,
+    "Greece island": 1476
   },
-  "with_teaser": 45560,
-  "italy_pages": 14567,
+  "with_teaser": 45599,
+  "italy_pages": 14710,
   "top_regions": [
     {
       "region": "Lombardia",
@@ -34,7 +34,7 @@
     {
       "region": "South Aegean",
       "country": "Greece",
-      "sites": 4806
+      "sites": 4792
     },
     {
       "region": "Sardegna",
@@ -59,7 +59,7 @@
     {
       "region": "Peloponnese",
       "country": "Greece",
-      "sites": 2871
+      "sites": 2885
     },
     {
       "region": "Beer Sheva",
@@ -69,7 +69,7 @@
     {
       "region": "Attica",
       "country": "Greece",
-      "sites": 2745
+      "sites": 2750
     },
     {
       "region": "Liguria",
@@ -94,12 +94,12 @@
     {
       "region": "Central Macedonia",
       "country": "Greece",
-      "sites": 2229
+      "sites": 2239
     },
     {
       "region": "Crete",
       "country": "Greece",
-      "sites": 1993
+      "sites": 1997
     },
     {
       "region": "North Aegean",
@@ -109,7 +109,7 @@
     {
       "region": "Emilia-Romagna",
       "country": "Italy",
-      "sites": 1787
+      "sites": 1790
     },
     {
       "region": "Calabria",
@@ -119,12 +119,12 @@
     {
       "region": "Central Greece",
       "country": "Greece",
-      "sites": 1711
+      "sites": 1725
     },
     {
       "region": "Ionian Islands",
       "country": "Greece",
-      "sites": 1641
+      "sites": 1635
     },
     {
       "region": "Thessaly",
@@ -139,7 +139,7 @@
     {
       "region": "Epirus",
       "country": "Greece",
-      "sites": 1439
+      "sites": 1442
     },
     {
       "region": "Lower Galilee and the Valleys",
@@ -149,7 +149,7 @@
     {
       "region": "Western Greece",
       "country": "Greece",
-      "sites": 1423
+      "sites": 1434
     },
     {
       "region": "Eastern Galilee",
@@ -184,7 +184,7 @@
     {
       "region": "Anatolikis Makedonias kai Thr*",
       "country": "Greece",
-      "sites": 912
+      "sites": 920
     },
     {
       "region": "Basilicata",
@@ -249,12 +249,12 @@
     {
       "region": "Dodecanese",
       "country": "Greece",
-      "sites": 82
+      "sites": 77
     },
     {
       "region": "Mount Athos",
       "country": "Greece",
-      "sites": 70
+      "sites": 75
     },
     {
       "region": "East Aegean",
@@ -275,16 +275,6 @@
       "region": "Sea of Galilee",
       "country": "Israel",
       "sites": 19
-    },
-    {
-      "region": "Aegean",
-      "country": "Greece",
-      "sites": 7
-    },
-    {
-      "region": "Ionian",
-      "country": "Greece",
-      "sites": 3
     },
     {
       "region": "Thrace",
@@ -311,17 +301,17 @@
     {
       "era": "modern",
       "country": "Greece",
-      "sites": 7451
+      "sites": 7459
+    },
+    {
+      "era": "byzantine",
+      "country": "Greece",
+      "sites": 5748
     },
     {
       "era": "byzantine",
       "country": "Israel",
       "sites": 5744
-    },
-    {
-      "era": "byzantine",
-      "country": "Greece",
-      "sites": 5721
     },
     {
       "era": "Modern",
@@ -331,7 +321,7 @@
     {
       "era": "ancient",
       "country": "Greece",
-      "sites": 2981
+      "sites": 2986
     },
     {
       "era": "Roman",
@@ -341,7 +331,7 @@
     {
       "era": "mixed",
       "country": "Greece",
-      "sites": 1473
+      "sites": 1465
     },
     {
       "era": "islamic",
@@ -401,12 +391,12 @@
     {
       "era": "venetian",
       "country": "Greece",
-      "sites": 40
+      "sites": 43
     },
     {
       "era": "ottoman",
       "country": "Greece",
-      "sites": 34
+      "sites": 30
     },
     {
       "era": "Etruscan",
@@ -414,7 +404,27 @@
       "sites": 19
     },
     {
+      "era": "classical",
+      "country": "Greece",
+      "sites": 8
+    },
+    {
+      "era": "roman",
+      "country": "Greece",
+      "sites": 7
+    },
+    {
       "era": "frankish",
+      "country": "Greece",
+      "sites": 5
+    },
+    {
+      "era": "minoan",
+      "country": "Greece",
+      "sites": 2
+    },
+    {
+      "era": "hellenistic",
       "country": "Greece",
       "sites": 1
     }

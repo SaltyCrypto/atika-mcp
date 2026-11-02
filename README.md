@@ -53,9 +53,9 @@ npm run export
 `scripts/export_thin.py` reads the SQLite seed databases shipped in the
 Greece, Israel and Italy app projects from fixed local paths outside this
 repo (see the constants at the top of the script). Coordinates are used only
-to assign a region and are not written out. Israel honeytoken rows are
-excluded. It rewrites `data/sites.json` and `data/stats.json`; commit them
-and redeploy to publish.
+to assign a region and are not written out. Honeytoken (canary) rows, ids
+starting `ht-`, are excluded from every seed. It rewrites `data/sites.json`
+and `data/stats.json`; commit them and redeploy to publish.
 
 ## Configuration
 

@@ -10,7 +10,9 @@ Share-thin policy (same doctrine as saunasto-mcp):
             canonical atika.app URL (Italy per-site pages when they exist).
   EXCLUDED  lat/lng, geohash, elevation, opening hours, entry fees, full
             descriptions, images, excavation data, enrichment payloads.
-Israel honeytokens (id LIKE 'ht-%') are excluded entirely.
+Honeytokens (canary rows, id LIKE 'ht-%') are excluded entirely from every
+seed: Greek castles/beaches/islands and Israel sites. Italy pins carry none
+today; the same filter guards them anyway.
 """
 import json
 import re
@@ -174,12 +176,12 @@ def main():
     italy_idx = RegionIndex(BOUNDS / "ITA_regions.geojson", lambda pr: pr["reg_name"])
     sites = []
 
-    # ---- Greece: monuments + beaches + islands ----
+    # ---- Greece: monuments + beaches + islands (honeytokens excluded) ----
     for r in rows(GREECE / "castles-seed.sqlite",
                   """SELECT id, name_en, name_el, name_default, castle_type, primary_era,
                             region, prefecture, municipality, nearest_town,
                             short_desc_en, rarity_score, latitude, longitude
-                     FROM castles"""):
+                     FROM castles WHERE CAST(id AS TEXT) NOT LIKE 'ht-%'"""):
         sites.append({
             "id": f"gr-{r['id']}",
             "country": "Greece", "kind": "monument",
@@ -195,7 +197,8 @@ def main():
         })
     for r in rows(GREECE / "beaches-seed.sqlite",
                   """SELECT id, name_en, name_el, name_default, beach_type, blue_flag,
-                            region, island, short_desc_en, latitude, longitude FROM beaches"""):
+                            region, island, short_desc_en, latitude, longitude
+                     FROM beaches WHERE CAST(id AS TEXT) NOT LIKE 'ht-%'"""):
         sites.append({
             "id": f"gr-beach-{r['id']}",
             "country": "Greece", "kind": "beach",
@@ -211,7 +214,8 @@ def main():
         })
     for r in rows(GREECE / "islands-seed.sqlite",
                   """SELECT id, name_en, name_el, name_default, island_type, island_group,
-                            admin_region, inhabited, short_desc_en, latitude, longitude FROM islands"""):
+                            admin_region, inhabited, short_desc_en, latitude, longitude
+                     FROM islands WHERE CAST(id AS TEXT) NOT LIKE 'ht-%'"""):
         sites.append({
             "id": f"gr-island-{r['id']}",
             "country": "Greece", "kind": "island",
@@ -262,7 +266,8 @@ def main():
 
     for r in rows(ITALY_PINS,
                   """SELECT id, name_en, name_it, site_type, primary_era, region_code,
-                            rarity_score, latitude, longitude FROM pins WHERE site_type != 20"""):
+                            rarity_score, latitude, longitude FROM pins
+                     WHERE site_type != 20 AND CAST(id AS TEXT) NOT LIKE 'ht-%'"""):
         d = detail.get(r["id"])
         # honest-numbers: the pin layer ships ~17k OSM/Pleiades/DARE points
         # that lie OUTSIDE Italy (Tunisia, Slovenia, Austria...). The app may
