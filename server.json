@@ -3,7 +3,7 @@
   "name": "io.github.SaltyCrypto/atika-mcp",
   "title": "Atika",
   "description": "Search documented heritage and archaeological sites across Greece, Israel and Italy.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/SaltyCrypto/atika-mcp",
     "source": "github"
